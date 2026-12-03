@@ -29,7 +29,6 @@ export type JitMemberCardView = 'none' | 'loading' | 'status' | 'off' | 'unavail
  * - `off` / `unavailable`: show a note, because an admin cannot grant access in these states.
  */
 const CONTACT_ADMIN = 'Contact your project’s owner or administrator'
-const UNABLE_TO_CHECK = 'Unable to check token access for this project. Try again later.'
 
 /** Plain text for a member when token access is unavailable, by reason. */
 export function getMemberUnavailableMessage(reason?: string): string {
@@ -41,7 +40,7 @@ export function getMemberUnavailableMessage(reason?: string): string {
     case 'platform_unsupported':
       return 'Token access isn’t supported for this project.'
     case 'temporarily_unavailable':
-      return UNABLE_TO_CHECK
+      return 'Unable to check token access for this project. Try again later.'
     default:
       return 'Token access is unavailable.'
   }
@@ -63,10 +62,15 @@ export function getAdminUnavailableNote(reason?: string): { title: string; descr
     case 'platform_unsupported':
       return {
         title: 'Token access not supported',
-        description: 'This project doesn’t support token access. Contact support if you need help.',
+        description:
+          'This project doesn’t support token access. Contact support if this is blocking your work.',
       }
     case 'temporarily_unavailable':
-      return { title: 'Token access temporarily unavailable', description: UNABLE_TO_CHECK }
+      return {
+        title: 'Token access temporarily unavailable',
+        description:
+          'Unable to check token access for this project. Contact support if this persists.',
+      }
     default:
       return {
         title: 'Database token access unavailable',

@@ -46,9 +46,9 @@ describe('getAdminUnavailableNote', () => {
     expect(getAdminUnavailableNote(reason).title).toBe(expected)
   })
 
-  it('tells admins to try again when the check fails', () => {
+  it('tells admins to contact support when the check keeps failing', () => {
     expect(getAdminUnavailableNote('temporarily_unavailable').description).toBe(
-      'Unable to check token access for this project. Try again later.'
+      'Unable to check token access for this project. Contact support if this persists.'
     )
   })
 })
